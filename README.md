@@ -27,3 +27,4 @@
 - Frontend is configured to call API from `VITE_API_BASE_URL`.
 - For local development, fallback API URL remains `http://localhost:3000/api`.
 - Backend is configured for Vercel serverless using `backend/api/index.js` and `backend/vercel.json`.
+# learn-Ai
