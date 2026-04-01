@@ -1,5 +1,5 @@
 import { useState } from "react";
-import axios from "axios";
+import api from "../services/api";
 import "./Quiz.css";
 
 function Quiz() {
@@ -24,7 +24,7 @@ function Quiz() {
     setUserAnswers({});
 
     try {
-      const response = await axios.post("http://localhost:3000/api/quiz", {
+      const response = await api.post("/quiz", {
         topic,
         difficulty,
         numQuestions

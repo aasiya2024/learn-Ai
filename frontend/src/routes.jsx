@@ -6,6 +6,7 @@ import Home from "./pages/Home";
 import Learn from "./pages/Learn";
 import Doubt from "./pages/Doubt";
 import Quiz from "./pages/Quiz";
+import FeedbackLab from "./pages/FeedbackLab";
 
 function RoutesPage() {
   return (
@@ -16,6 +17,7 @@ function RoutesPage() {
       <Route path="/learn" element={<Learn />} />
       <Route path="/doubt" element={<Doubt />} />
       <Route path="/quiz" element={<Quiz />} />
+      <Route path="/phase6" element={<FeedbackLab />} />
     </Routes>
   );
 }

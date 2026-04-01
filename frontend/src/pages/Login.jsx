@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
+import api from "../services/api";
 import "./Login.css";
 
 function Login() {
@@ -15,16 +15,17 @@ function Login() {
   const handleLogin = async (e) => {
     e.preventDefault();
     setError("");
+    const normalizedEmail = email.trim().toLowerCase();
     
-    if (!email || !password) {
+    if (!normalizedEmail || !password) {
       setError("Please enter email and password");
       return;
     }
 
     setLoading(true);
     try {
-      const response = await axios.post("http://localhost:3000/api/auth/login", {
-        email,
+      const response = await api.post("/auth/login", {
+        email: normalizedEmail,
         password
       });
 
@@ -46,22 +47,24 @@ function Login() {
   };
 
   const handleGoogleLogin = async () => {
-    if (!googleEmail) {
+    const normalizedGoogleEmail = googleEmail.trim().toLowerCase();
+
+    if (!normalizedGoogleEmail) {
       setError("Please enter your email");
       return;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(googleEmail)) {
+    if (!emailRegex.test(normalizedGoogleEmail)) {
       setError("Please enter a valid email");
       return;
     }
 
     setLoading(true);
     try {
-      const response = await axios.post("http://localhost:3000/api/auth/google", {
-        email: googleEmail,
-        name: googleEmail.split('@')[0],
+      const response = await api.post("/auth/google", {
+        email: normalizedGoogleEmail,
+        name: normalizedGoogleEmail.split('@')[0],
         googleId: `google_${Date.now()}`,
         profilePicture: ""
       });

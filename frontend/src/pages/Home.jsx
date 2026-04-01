@@ -21,6 +21,21 @@ function Home() {
           <p className="hero-subtitle">
             Unlock your potential with personalized AI tutoring, instant doubt resolution, and adaptive quizzes
           </p>
+
+          <div className="hero-quick-stats">
+            <div className="quick-stat-card">
+              <strong>3X Faster</strong>
+              <span>Concept clarity</span>
+            </div>
+            <div className="quick-stat-card">
+              <strong>Real-time AI</strong>
+              <span>Guided learning</span>
+            </div>
+            <div className="quick-stat-card">
+              <strong>Daily Growth</strong>
+              <span>Track progress</span>
+            </div>
+          </div>
         </div>
 
         <div className="features-grid">
@@ -56,6 +71,17 @@ function Home() {
             <p>Test your knowledge with customizable AI-generated quizzes</p>
             <div className="card-arrow">→</div>
           </div>
+
+          <div className="feature-card" onClick={() => navigate("/phase6")}>
+            <div className="card-icon learn-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 3v18h16.5M7.5 7.5h9m-9 4.5h9m-9 4.5H12" />
+              </svg>
+            </div>
+            <h3>Phase 6 Database Lab</h3>
+            <p>Practice MongoDB + Mongoose with Feedback, Contact, Progress, and Notes</p>
+            <div className="card-arrow">→</div>
+          </div>
         </div>
 
         <div className="stats-section">
@@ -72,6 +98,42 @@ function Home() {
             <div className="stat-label">Personalized</div>
           </div>
         </div>
+
+        <section className="flow-section">
+          <h2>How It Works</h2>
+          <p>Simple learning loop designed for consistency and faster outcomes.</p>
+
+          <div className="flow-grid">
+            <article className="flow-card">
+              <span>01</span>
+              <h4>Pick Topic</h4>
+              <p>Start with any topic, from basics to advanced interview concepts.</p>
+            </article>
+            <article className="flow-card">
+              <span>02</span>
+              <h4>Learn + Ask</h4>
+              <p>Get clean explanations, ask doubts, and use voice/photo support.</p>
+            </article>
+            <article className="flow-card">
+              <span>03</span>
+              <h4>Practice</h4>
+              <p>Attempt quizzes and mini tests to convert concepts into confidence.</p>
+            </article>
+            <article className="flow-card">
+              <span>04</span>
+              <h4>Track Progress</h4>
+              <p>Use Phase 6 database lab tools to track feedback and learning logs.</p>
+            </article>
+          </div>
+        </section>
+
+        <section className="cta-banner">
+          <div>
+            <h3>Ready for a focused study sprint?</h3>
+            <p>Jump into Learn mode and build your next concept streak.</p>
+          </div>
+          <button onClick={() => navigate("/learn")}>Start 20-min Session</button>
+        </section>
       </div>
     </div>
   );

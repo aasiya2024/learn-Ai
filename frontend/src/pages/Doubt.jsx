@@ -1,5 +1,5 @@
 import { useState } from "react";
-import axios from "axios";
+import api from "../services/api";
 import "./Doubt.css";
 
 function Doubt() {
@@ -23,10 +23,7 @@ function Doubt() {
     setShowResults(false);
 
     try {
-      const res = await axios.post(
-        "http://localhost:3000/api/doubt",
-        { question }
-      );
+      const res = await api.post("/doubt", { question });
       setQuizData(res.data);
     } catch (err) {
       console.error("Error:", err);

@@ -8,6 +8,7 @@ function Navbar() {
       <Link to="/learn">Learn</Link>
       {/* <Link to="/doubt">Ask Doubt</Link> */}
       <Link to="/quiz">Quiz</Link>
+      <Link to="/phase6">Data Studio</Link>
     </nav>
   );
 }

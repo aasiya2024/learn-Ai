@@ -12,8 +12,9 @@ const generateToken = (id) => {
 exports.registerUser = async (req, res) => {
   try {
     const { name, email, password } = req.body;
+    const normalizedEmail = email?.trim().toLowerCase();
 
-    if (!name || !email || !password) {
+    if (!name || !normalizedEmail || !password) {
       return res.status(400).json({ error: "Please provide all fields" });
     }
 
@@ -27,20 +28,20 @@ exports.registerUser = async (req, res) => {
         user: {
           id: "demo-user-id",
           name: name,
-          email: email,
+          email: normalizedEmail,
         },
         token: generateToken("demo-user-id"),
       });
     }
 
     // Check if user already exists
-    const userExists = await User.findOne({ email });
+    const userExists = await User.findOne({ email: normalizedEmail });
     if (userExists) {
       return res.status(400).json({ error: "User already exists" });
     }
 
     // Create user
-    const user = await User.create({ name, email, password });
+    const user = await User.create({ name: name.trim(), email: normalizedEmail, password });
 
     res.status(201).json({
       success: true,
@@ -72,8 +73,9 @@ exports.registerUser = async (req, res) => {
 exports.loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
+    const normalizedEmail = email?.trim().toLowerCase();
 
-    if (!email || !password) {
+    if (!normalizedEmail || !password) {
       return res.status(400).json({ error: "Please provide email and password" });
     }
 
@@ -87,14 +89,20 @@ exports.loginUser = async (req, res) => {
         user: {
           id: "demo-user-id",
           name: "Demo User",
-          email: email,
+          email: normalizedEmail,
         },
         token: generateToken("demo-user-id"),
       });
     }
 
     // Find user
-    const user = await User.findOne({ email });
+    const user = await User.findOne({ email: normalizedEmail });
+
+    if (user && user.authProvider === "google") {
+      return res.status(400).json({
+        error: "This account was created with Google. Please use Google login.",
+      });
+    }
 
     if (user && (await user.matchPassword(password))) {
       res.json({
@@ -144,8 +152,9 @@ exports.getUserProfile = async (req, res) => {
 exports.googleAuth = async (req, res) => {
   try {
     const { email, name, googleId, profilePicture } = req.body;
+    const normalizedEmail = email?.trim().toLowerCase();
 
-    if (!email) {
+    if (!normalizedEmail) {
       return res.status(400).json({ error: "Email is required" });
     }
 
@@ -159,7 +168,7 @@ exports.googleAuth = async (req, res) => {
         user: {
           id: googleId || "google-demo-id",
           name: name || "Google User",
-          email: email,
+          email: normalizedEmail,
           profilePicture: profilePicture || '',
           authProvider: 'google',
         },
@@ -168,7 +177,7 @@ exports.googleAuth = async (req, res) => {
     }
 
     // Check if user exists
-    let user = await User.findOne({ email });
+    let user = await User.findOne({ email: normalizedEmail });
 
     if (user) {
       // User exists, update Google info if not already set
@@ -181,8 +190,8 @@ exports.googleAuth = async (req, res) => {
     } else {
       // Create new user with Google auth
       user = await User.create({
-        name: name || email.split('@')[0],
-        email,
+        name: name || normalizedEmail.split('@')[0],
+        email: normalizedEmail,
         googleId: googleId || `google_${Date.now()}`,
         profilePicture: profilePicture || '',
         authProvider: 'google',
@@ -219,3 +228,4 @@ exports.googleAuth = async (req, res) => {
     });
   }
 };
+
